@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموّ | حاسبة أرباح الصندوق</title>
+<meta name="theme-color" content="#073f39">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav><img src="icon-192.png" alt="">نموّ
+<button id="install"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> تثبيت التطبيق</button></nav></header>
+<main>
+<h1>حاسبة أرباح الصندوق</h1>
+<p>عدّل القيم لتشوف كيف بيتغيّر رصيدك مع كل دورة.</p>
+<div class="layout">
+<section class="inputs">
+<h2>بيانات الاستثمار</h2>
+<div class="fields">
+<label>الرصيد الابتدائي<span><input inputmode="decimal" id="start" value="100" maxlength="14">$</span></label>
+<label>الربح اليومي<span><input inputmode="decimal" id="rate" value="2" maxlength="10">%</span></label>
+<label>مدة الدورة بالأيام<span><input inputmode="numeric" id="days" value="3" maxlength="5"></span></label>
+<label>عدد الدورات<span><input inputmode="numeric" id="count" value="6" maxlength="5"></span></label>
+<label class="wide">زيادة رأس المال لكل دورة<span><input inputmode="decimal" id="extra" value="10" maxlength="14">$</span></label>
+</div>
+<small>تُضاف الزيادة من بداية الدورة الثانية.</small>
+<div id="saved" role="status"></div>
+</section>
+<section class="summary">
+<div id="error" role="alert" hidden></div>
+<div id="results">
+<div class="top">الرصيد النهائي المتوقع <span id="period"></span></div>
+<strong id="total" dir="ltr"></strong>
+<svg id="chart" viewBox="0 0 500 125" preserveAspectRatio="none" role="img" aria-label="تطور الرصيد من البداية حتى نهاية آخر دورة">
+<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#73edb4" stop-opacity=".38"/><stop offset="1" stop-color="#73edb4" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 10H500M0 60H500M0 110H500" stroke="#ffffff30" stroke-dasharray="4 5"/>
+<path id="area" fill="url(#fade)"/><path id="line" stroke="#84efbc" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/>
+<g id="dots" fill="#84efbc"/></svg>
+<div class="axis"><span>البداية</span><span id="end"></span></div>
+<div class="stats"><div>صافي الربح<b dir="ltr" id="profit"></b></div><div>إجمالي المبالغ المدفوعة<b dir="ltr" id="paid"></b></div></div>
+</div>
+</section>
+</div>
+<section id="detail">
+<h2>تفاصيل الدورات</h2>
+<div class="scroll"><table><thead><tr><th>الدورة</th><th>الزيادة</th><th>رصيد البداية</th><th>ربح الدورة</th><th>رصيد النهاية</th></tr></thead><tbody></tbody></table></div>
+</section>
+<p class="note">يُحسب الربح اليومي على رصيد بداية الدورة. تُحذف كسور السنت من ربح الدورة، ثم يُرحّل الرصيد للدورة التالية. النتائج تقديرية.</p>
+</main>
+<dialog><h2>تثبيت نموّ</h2><p>على iPhone افتح الموقع في Safari، واضغط على مشاركة ثم «إضافة إلى الشاشة الرئيسية».</p><p>على أندرويد أو الكمبيوتر افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» إذا كان الخيار متاحاً.</p><form method="dialog"><button>إغلاق</button></form></dialog>
+</body></html>
