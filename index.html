@@ -21,6 +21,7 @@
 <section class="inputs">
 <h2>بيانات الاستثمار</h2>
 <div class="fields">
+<label class="wide">تاريخ البداية<span><input type="date" id="startDate" max="9999-12-31" required></span></label>
 <label>الرصيد الابتدائي<span><input inputmode="decimal" id="start" value="100" maxlength="14">$</span></label>
 <label>الربح اليومي<span><input inputmode="decimal" id="rate" value="2" maxlength="10">%</span></label>
 <label>مدة الدورة بالأيام<span><input inputmode="numeric" id="days" value="3" maxlength="5"></span></label>
@@ -47,7 +48,7 @@
 </div>
 <section id="detail">
 <h2>تفاصيل الدورات</h2>
-<div class="scroll"><table><thead><tr><th>الدورة</th><th>الزيادة</th><th>رصيد البداية</th><th>ربح الدورة</th><th>رصيد النهاية</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>الدورة</th><th>تاريخ الانتهاء</th><th>الزيادة</th><th>رصيد البداية</th><th>ربح الدورة</th><th>رصيد النهاية</th></tr></thead><tbody></tbody></table></div>
 </section>
 <p class="note">يُحسب الربح اليومي على رصيد بداية الدورة. تُحذف كسور السنت من ربح الدورة، ثم يُرحّل الرصيد للدورة التالية. النتائج تقديرية.</p>
 </main>

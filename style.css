@@ -44,7 +44,7 @@ table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}
 th,td{padding:13px 24px}
 th{background:#f0f6f3;color:#48645e;font-size:14px;position:sticky;top:0}
 td{border-top:1px solid #edf2ef;direction:ltr;text-align:right;font:16px Arial}
-td:nth-child(4){color:#087958}
+td:nth-child(5){color:#087958}
 td:last-child{font-weight:bold}
 .note{font-size:14px;margin:16px 0 32px}
 dialog{max-width:min(420px,92%)}

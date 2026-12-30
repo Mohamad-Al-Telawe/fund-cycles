@@ -1,6 +1,8 @@
 const get = id => document.getElementById(id)
 const inputs = [...document.querySelectorAll('input')]
 const key = 'fund-cycles.inputs.v1'
+const today = new Date()
+get('startDate').valueAsNumber = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
 try {
   const values = JSON.parse(localStorage.getItem(key))
   for (const field of inputs) {
@@ -28,6 +30,11 @@ function calculate() {
   const days = read('days',0)
   const count = Number(read('count',0))
   const extra = read('extra',2)
+  const startDate = get('startDate').valueAsNumber
+  if (!Number.isFinite(startDate)) throw new Error('اختر تاريخ البداية.')
+  // Date inputs use UTC midnight, so daylight saving cannot shift a cycle by a day.
+  const cycleMs = Number(days) * 86400000
+  if (startDate + count * cycleMs > Date.UTC(9999,11,31)) throw new Error('تاريخ انتهاء الدورات يتجاوز سنة 9999.')
   if (days < 1n || count < 1 || count > 10000) throw new Error('أدخل يوماً واحداً على الأقل وعدد دورات بين 1 و10,000.')
   let balance = initial
   const rows = []
@@ -40,7 +47,8 @@ function calculate() {
     balance = opening + gain
     if (balance >= 10n**23n) throw new Error('الرصيد كبير جداً للعرض. خفّض النسبة أو عدد الدورات.')
     points.push(balance)
-    rows.push('<tr><td>'+i+'</td><td>'+money(deposit)+'</td><td>'+money(opening)+'</td><td>+'+money(gain)+'</td><td>'+money(balance)+'</td></tr>')
+    const endDate = new Date(startDate + i * cycleMs).toISOString().slice(0,10).split('-').reverse().join('/')
+    rows.push('<tr><td>'+i+'</td><td>'+endDate+'</td><td>'+money(deposit)+'</td><td>'+money(opening)+'</td><td>+'+money(gain)+'</td><td>'+money(balance)+'</td></tr>')
   }
   const paid = initial + extra * BigInt(count-1)
   get('total').textContent = money(balance)

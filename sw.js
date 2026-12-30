@@ -1,4 +1,4 @@
-const cacheName = 'fund-cycles-v1'
+const cacheName = 'fund-cycles-v2'
 const files = ['./','index.html','app.js','style.css','font.woff2','app.webmanifest','icon-192.png','icon-512.png','icon-180.png']
 self.addEventListener('install', event => event.waitUntil(
   caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting())
